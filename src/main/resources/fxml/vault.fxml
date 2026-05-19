@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.vaultguard.controller.VaultController"
+            style="-fx-background-color: #1e1e2e;">
+
+    <!-- Toolbar -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10"
+              style="-fx-background-color: #181825; -fx-border-color: #313244; -fx-border-width: 0 0 1 0;">
+            <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+
+            <Label text="VaultGuard"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #cdd6f4;"/>
+
+            <HBox HBox.hgrow="ALWAYS"/>
+
+            <TextField fx:id="searchField"
+                       promptText="Buscar..."
+                       prefWidth="220"
+                       style="-fx-background-color: #313244; -fx-text-fill: #cdd6f4; -fx-prompt-text-fill: #585b70; -fx-border-color: #45475a; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6 10 6 10;"/>
+
+            <Button text="+ Nova entrada" onAction="#handleNewEntry"
+                    style="-fx-background-color: #89b4fa; -fx-text-fill: #1e1e2e; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;"/>
+
+            <Button text="Bloquear" onAction="#handleLock"
+                    style="-fx-background-color: #313244; -fx-text-fill: #f38ba8; -fx-border-color: #45475a; -fx-border-radius: 6; -fx-cursor: hand;"/>
+        </HBox>
+    </top>
+
+    <!-- Table -->
+    <center>
+        <TableView fx:id="entriesTable"
+                   style="-fx-background-color: #1e1e2e; -fx-border-color: transparent;"
+                   BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="titleCol"    text="Titulo"       prefWidth="200"/>
+                <TableColumn fx:id="usernameCol" text="Usuario"      prefWidth="180"/>
+                <TableColumn fx:id="urlCol"      text="URL"          prefWidth="200"/>
+                <TableColumn fx:id="categoryCol" text="Categoria"    prefWidth="110"/>
+                <TableColumn fx:id="updatedCol"  text="Atualizado"   prefWidth="140"/>
+            </columns>
+            <placeholder>
+                <Label text="Nenhuma entrada. Clique em '+ Nova entrada' para comecar."
+                       style="-fx-text-fill: #585b70;"/>
+            </placeholder>
+        </TableView>
+    </center>
+
+    <!-- Status bar -->
+    <bottom>
+        <HBox style="-fx-background-color: #181825; -fx-border-color: #313244; -fx-border-width: 1 0 0 0;">
+            <padding><Insets top="6" right="16" bottom="6" left="16"/></padding>
+            <Label fx:id="statusLabel" text="0 entrada(s)"
+                   style="-fx-text-fill: #585b70; -fx-font-size: 11px;"/>
+        </HBox>
+    </bottom>
+</BorderPane>

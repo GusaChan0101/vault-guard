@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.vaultguard.controller.EntryDialogController"
+      spacing="14"
+      style="-fx-background-color: #1e1e2e;">
+    <padding><Insets top="24" right="28" bottom="24" left="28"/></padding>
+
+    <!-- Titulo -->
+    <VBox spacing="4">
+        <Label text="Titulo *" style="-fx-text-fill: #a6adc8; -fx-font-size: 12px;"/>
+        <TextField fx:id="titleField" promptText="Ex: Gmail pessoal"
+                   style="-fx-background-color: #313244; -fx-text-fill: #cdd6f4; -fx-prompt-text-fill: #585b70; -fx-border-color: #45475a; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10 8 10;"/>
+    </VBox>
+
+    <!-- Usuario -->
+    <VBox spacing="4">
+        <Label text="Usuario / Email" style="-fx-text-fill: #a6adc8; -fx-font-size: 12px;"/>
+        <TextField fx:id="usernameField" promptText="usuario@exemplo.com"
+                   style="-fx-background-color: #313244; -fx-text-fill: #cdd6f4; -fx-prompt-text-fill: #585b70; -fx-border-color: #45475a; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10 8 10;"/>
+    </VBox>
+
+    <!-- Senha -->
+    <VBox spacing="4">
+        <Label text="Senha *" style="-fx-text-fill: #a6adc8; -fx-font-size: 12px;"/>
+        <HBox spacing="6" alignment="CENTER_LEFT">
+            <PasswordField fx:id="passwordField" promptText="Senha"
+                           HBox.hgrow="ALWAYS"
+                           style="-fx-background-color: #313244; -fx-text-fill: #cdd6f4; -fx-prompt-text-fill: #585b70; -fx-border-color: #45475a; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10 8 10;"/>
+            <TextField fx:id="passwordVisible" promptText="Senha"
+                       visible="false" managed="false"
+                       HBox.hgrow="ALWAYS"
+                       style="-fx-background-color: #313244; -fx-text-fill: #cdd6f4; -fx-prompt-text-fill: #585b70; -fx-border-color: #45475a; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10 8 10;"/>
+            <Button text="👁" onAction="#handleToggleVisibility"
+                    style="-fx-background-color: #313244; -fx-text-fill: #cdd6f4; -fx-border-color: #45475a; -fx-border-radius: 6; -fx-cursor: hand; -fx-padding: 8 10 8 10;"/>
+            <Button text="Gerar" onAction="#handleGenerate"
+                    style="-fx-background-color: #313244; -fx-text-fill: #a6e3a1; -fx-border-color: #45475a; -fx-border-radius: 6; -fx-cursor: hand; -fx-padding: 8 10 8 10;"/>
+        </HBox>
+        <Label fx:id="strengthLabel" text="" style="-fx-font-size: 11px;"/>
+    </VBox>
+
+    <!-- URL -->
+    <VBox spacing="4">
+        <Label text="URL" style="-fx-text-fill: #a6adc8; -fx-font-size: 12px;"/>
+        <TextField fx:id="urlField" promptText="https://exemplo.com"
+                   style="-fx-background-color: #313244; -fx-text-fill: #cdd6f4; -fx-prompt-text-fill: #585b70; -fx-border-color: #45475a; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 10 8 10;"/>
+    </VBox>
+
+    <!-- Categoria -->
+    <VBox spacing="4">
+        <Label text="Categoria" style="-fx-text-fill: #a6adc8; -fx-font-size: 12px;"/>
+        <ComboBox fx:id="categoryCombo" maxWidth="Infinity"
+                  style="-fx-background-color: #313244; -fx-border-color: #45475a; -fx-border-radius: 6; -fx-background-radius: 6;"/>
+    </VBox>
+
+    <!-- Notas -->
+    <VBox spacing="4" VBox.vgrow="ALWAYS">
+        <Label text="Notas" style="-fx-text-fill: #a6adc8; -fx-font-size: 12px;"/>
+        <TextArea fx:id="notesArea" promptText="Informacoes adicionais..."
+                  prefRowCount="3"
+                  style="-fx-background-color: #313244; -fx-text-fill: #cdd6f4; -fx-prompt-text-fill: #585b70; -fx-border-color: #45475a; -fx-border-radius: 6; -fx-background-radius: 6;"/>
+    </VBox>
+
+    <!-- Erro -->
+    <Label fx:id="errorLabel" text="" visible="false"
+           style="-fx-text-fill: #f38ba8; -fx-font-size: 12px;" wrapText="true"/>
+
+    <!-- Botoes -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#handleCancel"
+                style="-fx-background-color: #313244; -fx-text-fill: #cdd6f4; -fx-border-color: #45475a; -fx-border-radius: 6; -fx-cursor: hand; -fx-padding: 8 18 8 18;"/>
+        <Button text="Salvar" onAction="#handleSave"
+                style="-fx-background-color: #89b4fa; -fx-text-fill: #1e1e2e; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand; -fx-padding: 8 18 8 18;"/>
+    </HBox>
+</VBox>
