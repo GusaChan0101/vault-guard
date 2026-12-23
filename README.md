@@ -13,10 +13,13 @@ A local password manager desktop application built with Java 17 and JavaFX 21. A
 - AES-256-GCM encryption with a unique IV per entry
 - Master password derived via PBKDF2WithHmacSHA256 (310,000 iterations — OWASP 2023)
 - Password never stored in plain text; vault locked until master password is provided
-- Password generator with configurable character sets
+- Password generator with configurable character sets (guarantees the exact requested length and at least one char of each selected type)
 - Clipboard auto-clear after 30 seconds
 - Search across title, username, and URL
 - Dark theme UI
+- Vault folder (`~/.vaultguard`) restricted to the owner (chmod 700) on POSIX systems
+- Master password wiped from memory right after the key is derived (`PBEKeySpec.clearPassword()`)
+- Maven Wrapper (`./mvnw`) included — builds with no system-wide Maven install
 
 ### Tech Stack
 
@@ -77,10 +80,13 @@ Gerenciador de senhas local para desktop, construído com Java 17 e JavaFX 21. T
 - Criptografia AES-256-GCM com IV único por entrada
 - Senha mestra derivada via PBKDF2WithHmacSHA256 (310.000 iterações — OWASP 2023)
 - Senha nunca armazenada em texto claro; cofre bloqueado até fornecer a senha mestra
-- Gerador de senhas com conjuntos de caracteres configuráveis
+- Gerador de senhas com conjuntos de caracteres configuráveis (garante o comprimento exato pedido e ao menos um caractere de cada tipo selecionado)
 - Limpeza automática da área de transferência após 30 segundos
 - Busca por título, usuário e URL
 - Interface com tema escuro
+- Pasta do cofre (`~/.vaultguard`) restrita ao dono (chmod 700) em sistemas POSIX
+- Senha mestra apagada da memória logo após derivar a chave (`PBEKeySpec.clearPassword()`)
+- Maven Wrapper (`./mvnw`) incluído — compila sem Maven instalado globalmente
 
 ### Arquitetura de Segurança
 

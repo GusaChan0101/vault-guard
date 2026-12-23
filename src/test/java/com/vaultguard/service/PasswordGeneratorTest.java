@@ -54,6 +54,24 @@ class PasswordGeneratorTest {
     }
 
     @Test
+    void throwsWhenLengthSmallerThanSelectedTypes() {
+        // 4 tipos selecionados mas comprimento 3 — sem validacao a senha sairia
+        // com 4 caracteres (maior que o pedido).
+        assertThrows(IllegalArgumentException.class,
+            () -> gen.generate(3, true, true, true, true));
+    }
+
+    @Test
+    void honorsExactLengthWhenEqualToSelectedTypes() {
+        String pw = gen.generate(4, true, true, true, true);
+        assertEquals(4, pw.length());
+        assertTrue(pw.chars().anyMatch(Character::isUpperCase));
+        assertTrue(pw.chars().anyMatch(Character::isLowerCase));
+        assertTrue(pw.chars().anyMatch(Character::isDigit));
+        assertTrue(pw.chars().anyMatch(c -> !Character.isLetterOrDigit(c)));
+    }
+
+    @Test
     void differentCallsProduceDifferentResults() {
         String a = gen.generate(20, true, true, true, true);
         String b = gen.generate(20, true, true, true, true);

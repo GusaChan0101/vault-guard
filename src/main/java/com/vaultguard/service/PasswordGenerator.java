@@ -25,6 +25,15 @@ public class PasswordGenerator {
 
         if (charset.isEmpty()) throw new IllegalArgumentException("Selecione ao menos um tipo de caractere.");
 
+        // Cada tipo selecionado reserva ao menos um caractere no resultado. Se o
+        // comprimento pedido for menor que o numero de tipos, a senha gerada sairia
+        // MAIOR que o solicitado — rejeitamos para honrar sempre o comprimento exato.
+        if (length < required.size()) {
+            throw new IllegalArgumentException(
+                "Comprimento (" + length + ") menor que o numero de tipos selecionados ("
+                + required.size() + ").");
+        }
+
         List<Character> result = new ArrayList<>(required);
         while (result.size() < length) {
             result.add(charset.charAt(random.nextInt(charset.length())));

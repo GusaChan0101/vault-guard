@@ -8,7 +8,6 @@ import javax.crypto.spec.PBEKeySpec;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
-import java.security.spec.KeySpec;
 import java.util.Base64;
 
 public class CryptoService {
@@ -23,8 +22,14 @@ public class CryptoService {
 
     public SecretKey deriveKey(char[] password, byte[] salt) throws Exception {
         SecretKeyFactory factory = SecretKeyFactory.getInstance(KDF);
-        KeySpec spec = new PBEKeySpec(password, salt, ITERATIONS, KEY_BITS);
-        return new SecretKeySpec(factory.generateSecret(spec).getEncoded(), "AES");
+        PBEKeySpec spec = new PBEKeySpec(password, salt, ITERATIONS, KEY_BITS);
+        try {
+            return new SecretKeySpec(factory.generateSecret(spec).getEncoded(), "AES");
+        } finally {
+            // Zera a copia interna da senha mantida pelo PBEKeySpec assim que a
+            // chave e derivada, reduzindo o tempo em que a senha mestra fica em memoria.
+            spec.clearPassword();
+        }
     }
 
     public byte[] generateSalt() {
