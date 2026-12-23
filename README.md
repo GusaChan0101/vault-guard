@@ -122,3 +122,7 @@ O banco de dados fica em `~/.vaultguard/vault.db`.
 ```bash
 mvn test
 ```
+
+## Licenca
+
+MIT. Veja [LICENSE](LICENSE).
